@@ -1,0 +1,48 @@
+package org.example;
+
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
+
+/**
+ * Class of departments
+ * @author Angel Santiago Pita Munevar(2629291)
+ */
+@ToString
+@EqualsAndHashCode
+@Getter
+public class Department {
+    private String departmentId;
+    private String departmentName;
+
+    private static int nextId = 1;
+
+    public static boolean isDepartmentNameValid(String departmentName) {
+        if (departmentName == null || departmentName.isEmpty()) {
+            return false;
+        }
+
+        for (char c : departmentName.toCharArray()) {
+            if (!Character.isLetter(c) && c != ' ') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public Department(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentId = String.format("D%02d", nextId++);
+            this.departmentName = departmentName;
+        } else {
+            this.departmentId = null;
+            this.departmentName = null;
+        }
+
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = (isDepartmentNameValid(departmentName)) ? departmentName : this.departmentName;
+    }
+}
