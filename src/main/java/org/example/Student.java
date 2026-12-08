@@ -4,6 +4,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
+
 /**
  * Class of the students
  * @author Angel Santiago Pita Munevar (2629291)
@@ -16,7 +18,7 @@ public class Student {
     private String studentName;
     private Gender gender;
     private Address address;
-    private List<Course> registeredCourses;
+    private ArrayList<Course> registeredCourses;
 
     private static int nextId = 1;
 
@@ -29,6 +31,6 @@ public class Student {
         this.studentName = studentName;
         this.gender = gender;
         this.address = address;
-        this.registeredCourses = null;
+        this.registeredCourses = new ArrayList<>();
     }
 }
