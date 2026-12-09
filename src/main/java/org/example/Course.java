@@ -40,4 +40,31 @@ public class Course {
 
         return true;
     }
+
+    public String toSimplifiedString() {
+        return "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
+                ", departmentName=" + department.getDepartmentName()+
+                '}';
+    }
+
+    @Override
+    public String toString() {
+        String message = "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", departmentName=" + department.getDepartmentName() +
+                ", assignments=" + assignments +
+                ", registeredStudents=[";
+
+        for (Student registeredStudent : registeredStudents) {
+            message += registeredStudent.toSimplifiedString() + ", ";
+        }
+
+        message += "]}";
+
+        return message;
+    }
 }

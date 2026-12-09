@@ -18,6 +18,7 @@ public class Student {
     private String studentName;
     private Gender gender;
     private Address address;
+    private Department department;
     private ArrayList<Course> registeredCourses;
 
     private static int nextId = 1;
@@ -26,11 +27,11 @@ public class Student {
         MALE, FEMALE
     }
 
-    public Student(String studentName, Gender gender, Address address) {
+    public Student(String studentName, Gender gender, Department department) {
         this.studentId = String.format("S%06d", nextId++);
         this.studentName = studentName;
         this.gender = gender;
-        this.address = address;
+        this.department = department;
         this.registeredCourses = new ArrayList<>();
     }
 
@@ -69,5 +70,32 @@ public class Student {
         course.getRegisteredStudents().remove(this);
 
         return true;
+    }
+
+    public String toSimplifiedString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", department=" + department +
+                '}';
+    }
+
+    @Override
+    public String toString() {
+        String message = "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", gender=" + gender +
+                ", address=" + address +
+                ", department=" + department +
+                ", registeredCourses=[";
+
+        for (Course registeredcourse : registeredCourses) {
+            message += registeredcourse.toSimplifiedString() + ", ";
+        }
+
+        message += "]}";
+
+        return message;
     }
 }
