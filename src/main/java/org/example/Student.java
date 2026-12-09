@@ -33,4 +33,41 @@ public class Student {
         this.address = address;
         this.registeredCourses = new ArrayList<>();
     }
+
+    /**
+     * Checks if the student is already in the course, if not the student is added to the course
+     * @param course course to add the student
+     * @return false if the student is already in the course, true if the student is not in the course
+     */
+    public boolean registerCourse(Course course) {
+        if (course == null || registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.add(course);
+        course.getRegisteredStudents().add(this);
+
+
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().add(null);
+        }
+
+        return true;
+    }
+
+    /**
+     * Checks if the student is in the course, if true the student is removed from the course
+     * @param course course to remove the student
+     * @return false if the student is not in the course, true if the student was in the course
+     */
+    public boolean dropCourse(Course course) {
+        if (course == null || !registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+
+        return true;
+    }
 }

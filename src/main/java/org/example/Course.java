@@ -19,7 +19,25 @@ public class Course {
     private double credits;
     private Department department;
     private ArrayList<Assignment> assignments;
-    private ArrayList<Student> registeredStudent;
+    private ArrayList<Student> registeredStudents;
 
     private static int nextId = 1;
+
+    /**
+     * Checks if the sum of weights of all assignments of that course are equals to 100
+     * @return true if the sum of weighs is 100;
+     */
+    public boolean isAssignmentWeightValid() {
+        double sum = 0;
+
+        for (Assignment assigment : assignments) {
+            sum += assigment.getWeight();
+        }
+        
+        if (sum != 100.0) {
+            return false;
+        }
+
+        return true;
+    }
 }
