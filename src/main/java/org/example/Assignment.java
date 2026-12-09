@@ -22,11 +22,11 @@ public class Assignment {
 
     private static int nextId = 1;
 
-    public Assignment(String assignmentName, double weight, ArrayList<Integer> scores) {
+    public Assignment(String assignmentName, double weight) {
         this.assignmentId = String.format("Assignment%02d", nextId++);
         this.assignmentName = assignmentName;
         this.weight = weight;
-        this.scores = scores;
+        this.scores = new ArrayList<>();
     }
 
     /**
@@ -76,11 +76,6 @@ public class Assignment {
 
     @Override
     public String toString() {
-        return "Assignment{" +
-                "assignmentId='" + assignmentId + '\'' +
-                ", assignmentName='" + assignmentName + '\'' +
-                ", weight=" + weight +
-                '}';
+        return String.format("%s %s (%01f%%)", assignmentId, assignmentName, weight);
     }
-
 }
