@@ -1,5 +1,9 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -7,6 +11,9 @@ import java.util.Random;
  * Class of the assignments
  * @author Angel Santiago Pita Munevar(2629291)
  */
+@EqualsAndHashCode
+@Getter
+@Setter
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
@@ -15,18 +22,29 @@ public class Assignment {
 
     private static int nextId = 1;
 
+    public Assignment(String assignmentName, double weight, ArrayList<Integer> scores) {
+        this.assignmentId = String.format("Assignment%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = scores;
+    }
+
     /**
      * Calculates the average score for the assignment
      * @return the average of the assignment
      */
     public double calcAssignmentAvg() {
-        double adv = 0;
+        double avg = 0;
 
-        for (int score : scores) {
-            adv += score;
+        if (scores == null || scores.isEmpty()) {
+            return Double.NaN;
         }
 
-        return adv / scores.size();
+        for (int score : scores) {
+            avg += score;
+        }
+
+        return avg / scores.size();
     }
 
     /**
@@ -55,4 +73,14 @@ public class Assignment {
             scores.set(i, score);
         }
     }
+
+    @Override
+    public String toString() {
+        return "Assignment{" +
+                "assignmentId='" + assignmentId + '\'' +
+                ", assignmentName='" + assignmentName + '\'' +
+                ", weight=" + weight +
+                '}';
+    }
+
 }
