@@ -20,6 +20,7 @@ public class Course {
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
+    private ArrayList<Integer> finalScores;
 
     private static int nextId = 1;
 
@@ -63,19 +64,54 @@ public class Course {
         int[] averages = new int[registeredStudents.size()];
 
         for (int i = 0; i < registeredStudents.size(); i++) {
-            double total = 0;
+            double avg = 0;
 
             for (Assignment assignment : assignments) {
                 Integer score = assignment.getScores().get(i);
                 if (score != null) {
-                    total += score * (assignment.getWeight() / 100.0);
+                    avg += score * (assignment.getWeight() / 100.0);
                 }
             }
 
-            averages[i] = (int) Math.round(total);
+            averages[i] = (int) Math.round(avg);
         }
 
         return averages;
+    }
+
+    /**
+     * Adds a new assignment to the course
+     * @param assignmentName the name of the assignment added
+     * @param weight the weight of the assignment added
+     * @return always true
+     */
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignments.add(assignment);
+
+        return true;
+    }
+
+    /**
+     * Generates random scores for each assignment and calculates tge final score for each student
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+
+        finalScores.clear();
+
+        for (int average : averages) {
+            finalScores.add(average);
+        }
     }
 
     public String toSimplifiedString() {
