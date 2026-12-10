@@ -33,12 +33,49 @@ public class Course {
         for (Assignment assigment : assignments) {
             sum += assigment.getWeight();
         }
-        
-        if (sum != 100.0) {
+
+        return sum == 100;
+    }
+
+    /**
+     * Checks if the student is already in the register student, if not add the student
+     * @param student the student to be added
+     * @return true, if the student was not already in the register student of the course
+     */
+    public boolean registerStudent(Student student) {
+        if (student == null || registeredStudents.contains(student)) {
             return false;
         }
 
+        registeredStudents.add(student);
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+
         return true;
+    }
+
+    /**
+     * Calculates the weighted average score of a student
+     * @return the weighted average score of a student
+     */
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double total = 0;
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(i);
+                if (score != null) {
+                    total += score * (assignment.getWeight() / 100.0);
+                }
+            }
+
+            averages[i] = (int) Math.round(total);
+        }
+
+        return averages;
     }
 
     public String toSimplifiedString() {
@@ -57,6 +94,7 @@ public class Course {
                 ", courseName='" + courseName + '\'' +
                 ", departmentName=" + department.getDepartmentName() +
                 ", assignments=" + assignments +
+                ", assignmentsWeightValid=" + isAssignmentWeightValid() +
                 ", registeredStudents=[";
 
         for (Student registeredStudent : registeredStudents) {
