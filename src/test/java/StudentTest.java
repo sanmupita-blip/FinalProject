@@ -48,6 +48,49 @@ public class StudentTest {
         Assertions.assertEquals(expectedResult, result);
         Assertions.assertEquals(0, student.getRegisteredCourses().size());
     }
+
+    @Test
+    void dropCourse_ValidCourse() {
+        Department department = new Department("Science");
+        Address address = new Address(12345, "LaFayette", "Canada", Address.Province.QC, "1A2B3C");
+        Course course = new Course("Programming", 0, department);
+        Student student = new Student("Kevin", Student.Gender.MALE, department, address);
+        student.registerCourse(course);
+
+        boolean result = student.dropCourse(course);
+
+        Assertions.assertTrue(result);
+        Assertions.assertFalse(student.getRegisteredCourses().contains(course));
+        Assertions.assertFalse(course.getRegisteredStudents().contains(student));
+    }
+
+    @Test
+    void dropCourse_NonexistentCourse() {
+        Department department = new Department("Science");
+        Address address = new Address(12345, "LaFayette", "Canada", Address.Province.QC, "1A2B3C");
+        Course course = new Course("Programming", 0, department);
+        Student student = new Student("Kevin", Student.Gender.MALE, department, address);
+
+        boolean result = student.dropCourse(course);
+        boolean expectedResult = false;
+
+        Assertions.assertEquals(expectedResult, result);
+        Assertions.assertEquals(0, student.getRegisteredCourses().size());
+    }
+
+    @Test
+    void dropCourse_NullCourse() {
+        Department department = new Department("Science");
+        Address address = new Address(12345, "LaFayette", "Canada", Address.Province.QC, "1A2B3C");
+        Course course = null;
+        Student student = new Student("Kevin", Student.Gender.MALE, department, address);
+
+        boolean result = student.dropCourse(course);
+        boolean expectedResult = false;
+
+        Assertions.assertEquals(expectedResult, result);
+        Assertions.assertEquals(0, student.getRegisteredCourses().size());
+    }
 }
 
 /*
