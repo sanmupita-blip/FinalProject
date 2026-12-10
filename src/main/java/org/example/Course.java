@@ -24,6 +24,16 @@ public class Course {
 
     private static int nextId = 1;
 
+    public Course(String courseName, double credits, Department department) {
+        this.courseId = String.format("C-%s-%02d", department.getDepartmentId(), nextId++);
+        this.courseName = courseName;
+        this.credits = credits;
+        this.department = department;
+        this.assignments = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
+    }
+
     /**
      * Checks if the sum of weights of all assignments of that course are equals to 100
      * @return true if the sum of weighs is 100;
@@ -112,6 +122,40 @@ public class Course {
         for (int average : averages) {
             finalScores.add(average);
         }
+    }
+
+    /**
+     * Displays the scores of a course in a table, with the assignment averages and student weighted average
+     */
+    public void displayScores() {
+        System.out.printf("Course: %s (%s)", courseName, courseId);
+
+        System.out.printf("%8s%-16s", "", "");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15s", assignment.getAssignmentName());
+        }
+
+        System.out.printf("%15s%n", "Final Score");
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            System.out.printf("%8s%-16s", "", registeredStudents.get(i).getStudentName());
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(i);
+                System.out.printf("%15s", (score == null) ? "-" : score);
+
+            }
+
+            Integer finalScore = finalScores.get(i);
+            System.out.printf("%15s%n", finalScore == null ? "-" : finalScore);
+        }
+
+        System.out.printf("%8s%-16s", "", "Average");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15d", Math.round(assignment.calcAssignmentAvg()));
+        }
+        System.out.println();
     }
 
     public String toSimplifiedString() {
