@@ -11,15 +11,20 @@ import java.util.ArrayList;
  * @author Angel Santiago Pita Munevar(2629291)
  */
 @Getter
-@Setter
 @EqualsAndHashCode
 public class Course {
+    @Setter
     private String courseId;
     private String courseName;
+    @Setter
     private double credits;
+    @Setter
     private Department department;
+    @Setter
     private ArrayList<Assignment> assignments;
+    @Setter
     private ArrayList<Student> registeredStudents;
+    @Setter
     private ArrayList<Integer> finalScores;
 
     private static int nextId = 1;
@@ -184,5 +189,9 @@ public class Course {
         message += "]}";
 
         return message;
+    }
+
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
     }
 }
