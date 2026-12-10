@@ -35,4 +35,16 @@ public class AssignmentTest {
 
         Assertions.assertEquals(expectedResult, result, 0.001);
     }
+
+    @Test
+    void calcAssignmentAvg_ZeroScores() {
+        Assignment assignment = new Assignment(null, 0);
+        assignment.getScores().add(0);
+        assignment.getScores().add(0);
+
+        double expectedResult = 0.0;
+        double result = assignment.calcAssignmentAvg();
+
+        Assertions.assertEquals(expectedResult, result, 0.001);
+    }
 }

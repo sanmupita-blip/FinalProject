@@ -31,11 +31,12 @@ public class Student {
         MALE, FEMALE
     }
 
-    public Student(String studentName, Gender gender, Department department) {
+    public Student(String studentName, Gender gender, Department department, Address address) {
         this.studentId = String.format("S%06d", nextId++);
         this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.department = department;
+        this.address = address;
         this.registeredCourses = new ArrayList<>();
     }
 
