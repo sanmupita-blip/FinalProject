@@ -12,13 +12,17 @@ import java.util.ArrayList;
  */
 @EqualsAndHashCode
 @Getter
-@Setter
 public class Student {
+    @Setter
     private String studentId;
     private String studentName;
+    @Setter
     private Gender gender;
+    @Setter
     private Address address;
+    @Setter
     private Department department;
+    @Setter
     private ArrayList<Course> registeredCourses;
 
     private static int nextId = 1;
@@ -96,5 +100,9 @@ public class Student {
         message += "]}";
 
         return message;
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
     }
 }
