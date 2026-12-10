@@ -29,7 +29,7 @@ public class Student {
 
     public Student(String studentName, Gender gender, Department department) {
         this.studentId = String.format("S%06d", nextId++);
-        this.studentName = studentName;
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.department = department;
         this.registeredCourses = new ArrayList<>();

@@ -27,6 +27,22 @@ public class Address {
         AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
     }
 
+    public Address(int streetNo, String street, String city, Province province, String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+            this.postalCode = postalCode.toUpperCase();
+        } else {
+            this.streetNo = 0;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
+        }
+    }
+
     /**
      * Checks if a postal code is valid or not
      *
@@ -48,22 +64,6 @@ public class Address {
         }
 
         return true;
-    }
-
-    public Address(int streetNo, String street, String city, Province province, String postalCode) {
-        if (isPostalCodeValid(postalCode)) {
-            this.streetNo = streetNo;
-            this.street = street;
-            this.city = city;
-            this.province = province;
-            this.postalCode = postalCode.toUpperCase();
-        } else {
-            this.streetNo = 0;
-            this.street = null;
-            this.city = null;
-            this.province = null;
-            this.postalCode = null;
-        }
     }
 
     public void setPostalCode(String postalCode) {

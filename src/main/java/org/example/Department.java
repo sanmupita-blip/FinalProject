@@ -17,6 +17,17 @@ public class Department {
 
     private static int nextId = 1;
 
+    public Department(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentId = String.format("D%02d", nextId++);
+            this.departmentName = Util.toTitleCase(departmentName);
+        } else {
+            this.departmentId = null;
+            this.departmentName = null;
+        }
+
+    }
+
     /**
      * Checks if the name of the department is valid or not
      * @param departmentName the name of the department
@@ -36,18 +47,7 @@ public class Department {
         return true;
     }
 
-    public Department(String departmentName) {
-        if (isDepartmentNameValid(departmentName)) {
-            this.departmentId = String.format("D%02d", nextId++);
-            this.departmentName = departmentName;
-        } else {
-            this.departmentId = null;
-            this.departmentName = null;
-        }
-
-    }
-
     public void setDepartmentName(String departmentName) {
-        this.departmentName = (isDepartmentNameValid(departmentName)) ? departmentName : this.departmentName;
+        this.departmentName = (isDepartmentNameValid(departmentName)) ? Util.toTitleCase(departmentName) : this.departmentName;
     }
 }
