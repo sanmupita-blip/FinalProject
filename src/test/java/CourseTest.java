@@ -94,9 +94,81 @@ public class CourseTest {
         Assertions.assertEquals(expectedResult, result);
         Assertions.assertEquals(0, course.getRegisteredStudents().size());
     }
+
+    @Test
+    void calcStudentsAverage_NormalCase() {
+        Address address = new Address(12, "Saint Michel", "Montreal", Address.Province.QC, "A1B2C3");
+        Department department = new Department("Math");
+        Student student = new Student("Fernando", Student.Gender.MALE, department, address);
+        Course course = new Course("Linear Algebra", 3, department);
+        course.addAssignment("Exam01", 40);
+        course.addAssignment("Exam02", 60);
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+
+        int[] result = new int[]{86};
+        int[] expectedResult = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(result, expectedResult);
+    }
+
+    @Test
+    void calcStudentsAverage_NonexistentCourse() {
+        Department department = new Department("Math");
+        Course course = new Course("Linear Algebra", 3, department);
+
+        int[] result = new int[]{};
+        int[] expectedResult = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(result, expectedResult);
+    }
+
+    @Test
+    void calcStudentsAverage_MissingOneScore() {
+        Address address = new Address(12, "Saint Michel", "Montreal", Address.Province.QC, "A1B2C3");
+        Department department = new Department("Math");
+        Student student = new Student("Fernando", Student.Gender.MALE, department, address);
+        Course course = new Course("Linear Algebra", 3, department);
+        course.addAssignment("Exam01", 40);
+        course.addAssignment("Exam02", 60);
+
+        course.registerStudent(student);
+        course.getAssignments().get(0).getScores().set(0, 80);
+
+        int[] result = new int[]{32};
+        int[] expectedResult = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(result, expectedResult);
+    }
+
+    @Test
+    void calcStudentsAverage_MultiplesStudent() {
+        Address address = new Address(12, "Saint Michel", "Montreal", Address.Province.QC, "A1B2C3");
+        Department department = new Department("Math");
+        Student student1 = new Student("Fernando", Student.Gender.MALE, department, address);
+        Student student2 = new Student("Andrian", Student.Gender.MALE, department, address);
+        Course course = new Course("Linear Algebra", 3, department);
+        course.addAssignment("Exam01", 40);
+        course.addAssignment("Exam02", 60);
+
+        course.registerStudent(student1);
+        course.registerStudent(student2);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+
+        course.getAssignments().get(0).getScores().set(1, 70);
+        course.getAssignments().get(1).getScores().set(1, 80);
+
+        int[] result = new int[]{86, 76};
+        int[] expectedResult = course.calcStudentsAverage();
+
+        Assertions.assertArrayEquals(result, expectedResult);
+    }
 }
 
 /*
-int[] calcStudentsAverage()
 boolean addAssignment(String assignmentName, double weight)
  */
