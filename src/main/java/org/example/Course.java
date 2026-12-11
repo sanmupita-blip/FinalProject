@@ -64,6 +64,8 @@ public class Course {
         }
 
         registeredStudents.add(student);
+        student.getRegisteredCourses().add(this);
+
         for (Assignment assignment : assignments) {
             assignment.getScores().add(null);
         }

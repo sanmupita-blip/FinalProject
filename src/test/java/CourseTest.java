@@ -167,8 +167,29 @@ public class CourseTest {
 
         Assertions.assertArrayEquals(result, expectedResult);
     }
-}
 
-/*
-boolean addAssignment(String assignmentName, double weight)
- */
+    @Test
+    void addAssignment_ValidAssignment() {
+        Department department = new Department("Science");
+        Course course = new Course("Introduction To Programming", 3, department);
+
+        String assignmentName = "FinalProject";
+        double weight = 40;
+
+        course.addAssignment(assignmentName, weight);
+
+        Assertions.assertEquals(1, course.getAssignments().size());
+        Assertions.assertEquals(assignmentName, course.getAssignments().get(0).getAssignmentName());
+    }
+
+    @Test
+    void addAssignment_MultipleAssignments() {
+        Department department = new Department("Science");
+        Course course = new Course("Introduction To Programming", 3, department);
+
+        course.addAssignment("Midterm", 40);
+        course.addAssignment("FinalProject", 60);
+
+        Assertions.assertEquals(2, course.getAssignments().size());
+    }
+}
