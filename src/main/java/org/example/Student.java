@@ -22,7 +22,6 @@ public class Student {
     private Address address;
     @Setter
     private Department department;
-    @Setter
     private ArrayList<Course> registeredCourses;
 
     private static int nextId = 1;
@@ -57,6 +56,8 @@ public class Student {
             assignment.getScores().add(null);
         }
 
+        course.getFinalScores().add(null);
+
         return true;
     }
 
@@ -80,7 +81,7 @@ public class Student {
         return "Student{" +
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
-                ", department=" + department +
+                ", departmentName=" + department.getDepartmentName() +
                 '}';
     }
 
