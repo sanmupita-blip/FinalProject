@@ -65,6 +65,7 @@ public class CourseTest {
 
         Assertions.assertTrue(result);
         Assertions.assertTrue(course.getRegisteredStudents().contains(student));
+        Assertions.assertTrue(student.getRegisteredCourses().contains(course));
     }
 
     @Test

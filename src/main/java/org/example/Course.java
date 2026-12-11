@@ -47,7 +47,7 @@ public class Course {
             sum += assigment.getWeight();
         }
 
-        return Math.round(sum - 100.0) < 0.000001;
+        return sum == 100.0;
     }
 
     /**
