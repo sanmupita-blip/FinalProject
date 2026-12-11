@@ -20,11 +20,8 @@ public class Course {
     private double credits;
     @Setter
     private Department department;
-    @Setter
     private ArrayList<Assignment> assignments;
-    @Setter
     private ArrayList<Student> registeredStudents;
-    @Setter
     private ArrayList<Integer> finalScores;
 
     private static int nextId = 1;
