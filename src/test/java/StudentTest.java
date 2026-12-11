@@ -92,9 +92,3 @@ public class StudentTest {
         Assertions.assertEquals(0, student.getRegisteredCourses().size());
     }
 }
-
-/*
-list of method to create a unit
- public boolean registerCourse(Course course)
- public boolean dropCourse(Course course)
- */
