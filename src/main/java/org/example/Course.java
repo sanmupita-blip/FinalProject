@@ -50,7 +50,7 @@ public class Course {
             sum += assigment.getWeight();
         }
 
-        return sum == 100;
+        return Math.round(sum - 100.0) < 0.000001;
     }
 
     /**
@@ -87,6 +87,7 @@ public class Course {
 
             for (Assignment assignment : assignments) {
                 Integer score = assignment.getScores().get(i);
+
                 if (score != null) {
                     avg += score * (assignment.getWeight() / 100.0);
                 }

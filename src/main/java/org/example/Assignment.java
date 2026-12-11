@@ -76,6 +76,6 @@ public class Assignment {
 
     @Override
     public String toString() {
-        return String.format("%s %s (%01f%%)", assignmentId, assignmentName, weight);
+        return String.format("%s %s (%.1f%%)", assignmentId, assignmentName, weight);
     }
 }
